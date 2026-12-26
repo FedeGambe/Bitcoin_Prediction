@@ -11,14 +11,14 @@
    --c1 = colore freddo/secondario della cover (linee, griglia). Versione chiara = scurito per il contrasto, scura = chiaro. --c1 = data-parte="a", --c2 = data-parte="b".
    Fondi scuri (--g*, --bg, --surface) = il colore di fondo della cover, schiarito di pochissimo. Cambia solo le variabili :root. */
 :root{
-  --barra:60px;
+  --barra:60px; --ap:#0e1118; --ap-img:url(img/cover_sfondo.svg); --ap-ink:#f6efe2; --ap-em:#f7a43a;
   --cover:#0e1118;  /* fondo della cover e colore caldo sulla cover (uguali nei due temi) */
   --g1:#ffffff; --g2:#f6e9d9; --g3:#fbfaf7; --bg:#fbfaf7; --surface:#ffffff; --ink:#1c1b19; --ink-2:#44413a; --ink-3:#6b665c; --line:#e6e1d6;
   --c1:#1f5f7a; --c1-ink:#1f5f7a; --c2:#e8871a; --c2-ink:#a85a08; --argento:#c9bda3;
   --accent:var(--c1-ink); --accent-soft:#dbe9ef; --c2-soft:#fbe6cc;
   --grigio:#6b665c; --grigio-linea:#a39c8b;
-  --f-display:Georgia,"Times New Roman",serif;
-  --f-body:"Inter",system-ui,sans-serif;
+  --f-display:"Schibsted Grotesk","Instrument Sans",system-ui,sans-serif;
+  --f-body:"Instrument Sans",system-ui,sans-serif;
   --f-data:ui-monospace,Consolas,monospace;
 }
 :root[data-theme="dark"]{
@@ -38,11 +38,11 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none; z-index:-
   display:grid; grid-template-columns:minmax(0,1fr); gap:0 48px}
 @media (min-width:1180px){ .impianto{grid-template-columns:230px minmax(0,1fr)} }
 main{min-width:0; max-width:1020px}
-h1,h2{font-family:var(--f-display); line-height:1; text-wrap:balance; margin:0; letter-spacing:-.03em}
+h1,h2{font-family:var(--f-display); line-height:1.05; text-wrap:balance; margin:0; letter-spacing:-.02em}
 h1{font-size:clamp(2.4rem,7vw,5.2rem); font-weight:800}
-h1 em{color:var(--c2); font-style:italic}
-h2{font-size:clamp(1.7rem,3.6vw,2.5rem); font-weight:800; padding-bottom:12px; border-bottom:3px solid var(--ink)}
-h2::before{content:attr(data-n); display:block; font:600 .72rem/1 var(--f-data); letter-spacing:.08em; text-transform:uppercase; color:var(--argento); margin-bottom:10px}
+h1 em{color:var(--c2); font-style:normal}
+h2{font-size:clamp(1.7rem,3.6vw,2.5rem); font-weight:700; padding-bottom:12px; border-bottom:3px solid var(--ink)}
+h2::before{content:attr(data-n); display:block; font:600 .72rem/1 var(--f-data); color:var(--ink-3); margin-bottom:10px}
 .parte-a h2::before{color:var(--c1)} .parte-b h2::before{color:var(--c2)}
 .capitolo{margin-top:56px; padding-bottom:16px}
 .capitolo:first-child{margin-top:0}
@@ -57,7 +57,7 @@ ul{padding-left:22px} li{margin:8px 0}
 
 /* Indice */
 .indice{font-size:.9rem}
-.indice .titolo{font:600 .72rem/1 var(--f-data); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3); margin-bottom:12px}
+.indice .titolo{font:600 .72rem/1 var(--f-data); color:var(--ink-3); margin-bottom:12px}
 .indice ol{list-style:none; margin:0; padding:0}
 .indice li{margin:0 0 4px}
 .indice a{color:var(--ink); text-decoration:none; display:block; padding:4px 0 4px 10px; border-left:2px solid transparent; font:600 .8rem/1.35 var(--f-data); letter-spacing:.02em}
@@ -86,13 +86,13 @@ ul{padding-left:22px} li{margin:8px 0}
 .barra.compatta{background:color-mix(in srgb, var(--bg) 60%, transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); box-shadow:0 1px 0 var(--line)}
 .dove{flex:1; min-width:0; opacity:0; transform:translateY(-6px); transition:opacity .25s, transform .25s; pointer-events:none}
 .barra.compatta .dove{opacity:1; transform:none; pointer-events:auto}
-.dove .progetto{display:block; width:max-content; max-width:100%; font:600 .68rem/1.3 var(--f-data); letter-spacing:.08em; text-transform:uppercase;
+.dove .progetto{display:block; width:max-content; max-width:100%; font:600 .68rem/1.3 var(--f-data);
   color:var(--ink-3); text-decoration:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .dove .progetto:hover{color:var(--ink)}
 .posizione{font:700 1rem/1.3 var(--f-display); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; position:relative; padding-left:16px}
 .posizione::before{content:""; position:absolute; left:0; top:.4em; width:.55em; height:.55em; border-radius:50%; background:var(--colore-parte)}
 .azioni{display:flex; gap:8px; flex:none; margin-left:auto}
-.bottone-barra{font:600 .8rem/1 var(--f-data); letter-spacing:.08em; text-transform:uppercase; color:var(--ink); background:none; border:1px solid var(--ink); border-radius:999px;
+.bottone-barra{font:600 .8rem/1 var(--f-data); color:var(--ink); background:none; border:1px solid var(--ink); border-radius:999px;
   padding:8px 12px; cursor:pointer; white-space:nowrap}
 .bottone-barra{text-decoration:none; display:inline-flex; align-items:center; gap:8px}
 .bottone-barra:hover{background:var(--ink); color:var(--bg)}
@@ -113,16 +113,16 @@ ul{padding-left:22px} li{margin:8px 0}
   /* in orizzontale il testo resta a sinistra della B della cover (che parte al ~58% della larghezza) */
 
 /* Tabelle e grafici */
-.tabella{overflow-x:auto; margin:16px 0; border:1px solid var(--line); border-radius:6px; background:var(--surface)}
+.tabella{overflow-x:auto; margin:16px 0; border:1px solid var(--line); border-radius:14px; background:var(--surface)}
 table{border-collapse:collapse; width:100%; font-size:.86rem; line-height:1.4}
 th,td{padding:8px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
 tr:last-child td{border-bottom:0}
-th{font:600 .72rem/1.4 var(--f-data); color:var(--ink-3); background:var(--bg); letter-spacing:.06em; text-transform:uppercase; white-space:nowrap}
+th{font:600 .72rem/1.4 var(--f-data); color:var(--ink-3); background:var(--bg); white-space:nowrap}
 tbody tr:hover td{background:color-mix(in srgb, var(--accent-soft) 55%, transparent)}
 .parte-b tbody tr:hover td{background:color-mix(in srgb, var(--c2-soft) 55%, transparent)}
 figure{margin:20px 0 8px; background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:8px; min-width:0; overflow:hidden}  /* chiaro col tema chiaro, vetro scuro col tema scuro */
-.conclusione{border-left:4px solid var(--c2); background:var(--surface); padding:6px 18px; border-radius:0 6px 6px 0; margin:20px 0}
-footer{margin-top:80px; padding-top:18px; border-top:3px solid var(--ink); font:600 .78rem/1.6 var(--f-data); text-transform:uppercase; letter-spacing:.06em; color:var(--ink-3)}
+.conclusione{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:4px 22px; margin:24px 0}
+footer:not(.piede){margin-top:80px; padding-top:18px; border-top:3px solid var(--ink); font:600 .78rem/1.6 var(--f-data); color:var(--ink-3)}
 footer a{color:inherit} footer a:hover{color:var(--c2)}
 
 .firma{display:flex; align-items:center; gap:12px; color:var(--ink); text-decoration:none; font:600 .9rem/1 var(--f-data); letter-spacing:.06em}
@@ -130,25 +130,22 @@ footer a{color:inherit} footer a:hover{color:var(--c2)}
 
 /* Filtri globali, grafici Plotly, KPI, tabella ordinabile (dall'esempio docs/index.html di bond-etf-target-maturity-analysis) */
 
-.barra-filtri{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; padding:12px 16px; margin-top:32px; border:1px solid var(--line); border-radius:10px; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); z-index:15}
+.barra-filtri{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; padding:12px 16px; margin-top:32px; border:1px solid var(--line); border-radius:14px; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); z-index:15}
 @media (min-width:900px){ .barra-filtri{position:sticky; top:calc(var(--barra) + 10px) } }  /* 10px di respiro trasparente sotto la barra */
-.barra-filtri .titolo-filtri{flex:1 0 100%; margin:0; font:600 .72rem/1.3 var(--f-data); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2)}
+.barra-filtri .titolo-filtri{flex:1 0 100%; margin:0; font:600 .72rem/1.3 var(--f-data); color:var(--ink-2)}
 .barra-filtri .titolo-filtri b{color:var(--c2-ink)}
 .plot{width:100%; height:430px} #g-avg{height:340px}
 @media (max-width:560px){ .plot{height:360px} }
-figure{border-radius:10px; padding:10px 12px 6px}
+figure{border-radius:14px; padding:10px 12px 6px}
 :root[data-theme="dark"] figure{background:#ffffff03; backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); border-color:#ffffff1f}
 .modebar-container{top:6px!important; right:8px!important}
 .modebar{display:flex!important; flex-wrap:nowrap!important; width:auto!important; white-space:nowrap} .modebar-group{display:flex!important; float:none!important; padding-left:4px!important}
-.kpi{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:24px 0}
-.kpi div{background:var(--surface); border:1px solid var(--line); border-top:3px solid var(--c2); border-radius:6px; padding:14px}
-.kpi b{display:block; font:800 1.8rem/1 var(--f-display); letter-spacing:-.03em; margin-bottom:6px}
-.kpi span{font:600 .7rem/1.3 var(--f-data); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3)}
 .filtri{display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; margin:20px 0}
 .gruppo{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
-.gruppo .et{font:600 .68rem/1 var(--f-data); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3); margin-right:4px}
+.gruppo .et{font:600 .68rem/1 var(--f-data); color:var(--ink-3); margin-right:4px}
 .gruppo button{font:600 .78rem/1 var(--f-data); color:var(--ink); background:none; border:1px solid var(--line); border-radius:999px; padding:7px 12px; cursor:pointer}
-.gruppo button.on{background:var(--c1); border-color:var(--c1); color:var(--cover)}
+.gruppo button:not(.on):hover{border-color:var(--ink-3)}
+.gruppo button.on{background:var(--ink); border-color:var(--ink); color:var(--bg)}
 select,input[type=search]{font:600 .8rem/1 var(--f-data); color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:8px 10px}
 input[type=search]{min-width:220px; flex:1}
 th[data-k]{cursor:pointer; user-select:none} th[data-k]:hover{color:var(--ink)} th.on::after{content:" ▼"; font-size:.7em} th.on.asc::after{content:" ▲"}
@@ -160,14 +157,70 @@ td.netto{font-weight:700; color:var(--c1-ink)}
 .pager label{margin-left:auto}
 .pager button:disabled{opacity:.35; cursor:default}
 figure svg{display:block; width:100%; height:auto}
-figure text{fill:var(--ink-3); font:11px ui-monospace,Consolas,monospace}
+figure text{fill:var(--ink-3); font:11px var(--f-body)}
 .leg{display:flex; flex-wrap:wrap; gap:6px 16px; padding:8px 12px 10px; font:600 .72rem/1.3 var(--f-data); color:var(--ink-2)}
 .leg i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px}
 
 /* Componenti aggiunti per questa pagina */
 .plot.alta{height:620px} .plot.bassa{height:340px} .plot.quadrato{height:420px; max-width:520px; margin:auto}
 @media (max-width:560px){ .plot.alta{height:560px} .plot.bassa{height:300px} }
-main h3{font:800 1.35rem/1.2 var(--f-display); margin:40px 0 0; letter-spacing:-.02em}
+.nota{font-size:.86rem; color:var(--ink-3); margin:6px 0 28px}
+.badge.cr{border-color:var(--c2); color:var(--c2-ink)} .badge.co{border-color:var(--argento); color:var(--ink-2)}
+.badge.in{border-color:var(--c1); color:var(--c1-ink)} .badge.ma{border-color:var(--ink-3); color:var(--ink-2)}
+.peso{font:600 .72rem/1 var(--f-data); color:var(--ink-3)}
+pre{background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:14px 16px; overflow-x:auto}
+pre code{background:none; padding:0}
+
+/* Tabelle e grafici */
+.tabella{overflow-x:auto; margin:16px 0; border:1px solid var(--line); border-radius:14px; background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:.86rem; line-height:1.4}
+th,td{padding:8px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font:600 .72rem/1.4 var(--f-data); color:var(--ink-3); background:var(--bg); white-space:nowrap}
+tbody tr:hover td{background:color-mix(in srgb, var(--accent-soft) 55%, transparent)}
+.parte-b tbody tr:hover td{background:color-mix(in srgb, var(--c2-soft) 55%, transparent)}
+figure{margin:20px 0 8px; background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:8px; min-width:0; overflow:hidden}  /* chiaro col tema chiaro, vetro scuro col tema scuro */
+.conclusione{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:4px 22px; margin:24px 0}
+footer:not(.piede){margin-top:80px; padding-top:18px; border-top:3px solid var(--ink); font:600 .78rem/1.6 var(--f-data); color:var(--ink-3)}
+footer a{color:inherit} footer a:hover{color:var(--c2)}
+
+.firma{display:flex; align-items:center; gap:12px; color:var(--ink); text-decoration:none; font:600 .9rem/1 var(--f-data); letter-spacing:.06em}
+.firma:hover{color:var(--c2)}
+
+/* Filtri globali, grafici Plotly, KPI, tabella ordinabile (dall'esempio docs/index.html di bond-etf-target-maturity-analysis) */
+
+.barra-filtri{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; padding:12px 16px; margin-top:32px; border:1px solid var(--line); border-radius:14px; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); z-index:15}
+@media (min-width:900px){ .barra-filtri{position:sticky; top:calc(var(--barra) + 10px) } }  /* 10px di respiro trasparente sotto la barra */
+.barra-filtri .titolo-filtri{flex:1 0 100%; margin:0; font:600 .72rem/1.3 var(--f-data); color:var(--ink-2)}
+.barra-filtri .titolo-filtri b{color:var(--c2-ink)}
+.plot{width:100%; height:430px} #g-avg{height:340px}
+@media (max-width:560px){ .plot{height:360px} }
+figure{border-radius:14px; padding:10px 12px 6px}
+:root[data-theme="dark"] figure{background:#ffffff03; backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); border-color:#ffffff1f}
+.modebar-container{top:6px!important; right:8px!important}
+.modebar{display:flex!important; flex-wrap:nowrap!important; width:auto!important; white-space:nowrap} .modebar-group{display:flex!important; float:none!important; padding-left:4px!important}
+.filtri{display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; margin:20px 0}
+.gruppo{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.gruppo .et{font:600 .68rem/1 var(--f-data); color:var(--ink-3); margin-right:4px}
+.gruppo button{font:600 .78rem/1 var(--f-data); color:var(--ink); background:none; border:1px solid var(--line); border-radius:999px; padding:7px 12px; cursor:pointer}
+select,input[type=search]{font:600 .8rem/1 var(--f-data); color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:8px 10px}
+input[type=search]{min-width:220px; flex:1}
+th[data-k]{cursor:pointer; user-select:none} th[data-k]:hover{color:var(--ink)} th.on::after{content:" ▼"; font-size:.7em} th.on.asc::after{content:" ▲"}
+td.num,th.num{text-align:right; font-variant-numeric:tabular-nums}
+td.netto{font-weight:700; color:var(--c1-ink)}
+.badge{font:600 .66rem/1 var(--f-data); padding:3px 6px; border-radius:999px; border:1px solid var(--line)}
+.badge.corp{border-color:var(--c2); color:var(--c2-ink)} .badge.govt{border-color:var(--c1); color:var(--c1-ink)}
+.pager{display:flex; align-items:center; gap:12px; font:600 .78rem/1 var(--f-data); color:var(--ink-3); margin-bottom:8px}
+.pager label{margin-left:auto}
+.pager button:disabled{opacity:.35; cursor:default}
+figure svg{display:block; width:100%; height:auto}
+figure text{fill:var(--ink-3); font:11px var(--f-body)}
+.leg{display:flex; flex-wrap:wrap; gap:6px 16px; padding:8px 12px 10px; font:600 .72rem/1.3 var(--f-data); color:var(--ink-2)}
+.leg i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px}
+
+/* Componenti aggiunti per questa pagina */
+.plot.alta{height:620px} .plot.bassa{height:340px} .plot.quadrato{height:420px; max-width:520px; margin:auto}
+@media (max-width:560px){ .plot.alta{height:560px} .plot.bassa{height:300px} }
 .nota{font-size:.86rem; color:var(--ink-3); margin:6px 0 28px}
 .badge.cr{border-color:var(--c2); color:var(--c2-ink)} .badge.co{border-color:var(--argento); color:var(--ink-2)}
 .badge.in{border-color:var(--c1); color:var(--c1-ink)} .badge.ma{border-color:var(--ink-3); color:var(--ink-2)}
@@ -177,15 +230,8 @@ pre code{background:none; padding:0}
 
 /* INTRO: niente immagine, niente ombre. Occhiello mono con trattino colorato, titolo su una riga da bordo a bordo
    (il JS in fondo scala il font sulla larghezza; sotto i 44px torna a capo), sottotitolo, tag, riga da 3px. */
-.intro{max-width:1320px; margin:0 auto; padding:calc(var(--barra) + clamp(32px,6vw,88px)) 20px 0}
-.intro-testo{padding-bottom:48px; border-bottom:3px solid var(--ink)}
-.occhiello{display:flex; gap:12px; align-items:center; margin:0 0 24px; font:600 .72rem/1 var(--f-data); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3)}
+.occhiello{display:flex; gap:12px; align-items:center; margin:0 0 24px; font:600 .72rem/1 var(--f-data); color:var(--ink-3)}
 .occhiello::before{content:""; flex:none; width:32px; height:3px; background:var(--c2)}
-.intro h1{font-size:clamp(2.4rem,7vw,6rem); line-height:.95; letter-spacing:-.04em; text-wrap:pretty}
-.intro h1.adatta{white-space:nowrap; text-wrap:nowrap}
-.intro h1 em{color:var(--c2); font-style:italic}
-.intro .sottotitolo{font-size:clamp(1.05rem,1.6vw,1.25rem); line-height:1.5; color:var(--ink-2); margin:24px 0 0}
-.intro .sottotitolo p{margin:0} .intro .sottotitolo strong{color:var(--ink)}
 .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:24px}
 .tags span{font:600 .7rem/1 var(--f-data); border:1px solid var(--line); padding:5px 8px; border-radius:999px; color:var(--ink-2)}
 @media (max-width:700px){
@@ -194,6 +240,37 @@ pre code{background:none; padding:0}
   .bottone-barra{padding:7px 10px; letter-spacing:.05em}
   footer{overflow-wrap:anywhere}
 }
+
+/* Apertura: il fondo della cover, titolo a sinistra e soggetto a destra */
+.pagina-larga{position:relative; max-width:1440px; margin:0 auto; padding-inline:var(--margine,20px)}
+.apertura{background:var(--ap) var(--ap-img,none) 50% 50%/cover no-repeat; color:var(--ap-ink); margin-top:var(--barra); overflow:clip}
+.apertura-testo{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:32px clamp(32px,5vw,80px); align-items:center; padding-block:clamp(44px,5.5vw,84px)}
+.apertura h1{font-size:clamp(2.5rem,5.6vw,4.9rem); line-height:1.02; font-weight:700; letter-spacing:-.02em; margin:0}
+.apertura h1 em{color:var(--ap-em)}
+.apertura .sottotitolo{color:inherit; font-size:clamp(1.05rem,1.5vw,1.25rem); line-height:1.5; margin:22px 0 0; max-width:34em}
+.apertura .soggetto{display:block; width:100%; height:auto; max-height:min(52vh,460px); object-fit:contain}
+.bottoni{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px}
+.bottone{display:inline-flex; align-items:center; min-height:44px; padding:0 20px; border-radius:10px; background:var(--ap-ink); color:var(--ap); font-weight:600; text-decoration:none}
+.bottone.altro{background:none; color:var(--ap-ink); box-shadow:inset 0 0 0 1px currentColor}
+.bottone:hover{text-decoration:underline; text-underline-offset:4px} .apertura a:focus-visible{outline-color:var(--ap-ink)}
+.apertura + .impianto{padding-top:56px}
+@media (max-width:860px){ .apertura-testo{grid-template-columns:minmax(0,1fr)} .apertura .soggetto{max-height:260px} }
+
+h3{font:700 1.35rem/1.2 var(--f-display); letter-spacing:-.015em; margin:40px 0 0; text-wrap:balance}
+.numeri{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:28px 0; border-block:1px solid var(--line)}
+.numeri div{padding:18px 20px 18px 0} .numeri div + div{padding-left:20px; border-left:1px solid var(--line)}
+.numeri b{display:block; font:700 1.9rem/1.05 var(--f-display); letter-spacing:-.02em; margin-bottom:8px} .numeri span{display:block; font-size:.92rem; line-height:1.4; color:var(--ink-3)}
+@media (max-width:900px){ .numeri{grid-template-columns:repeat(2,minmax(0,1fr))} .numeri div:nth-child(odd){padding-left:0; border-left:0} .numeri div:nth-child(n+3){border-top:1px solid var(--line)} .numeri b{font-size:1.6rem} }
+.numeri.tre{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* Approfondimenti: il dettaglio, chiuso sotto ogni capitolo */
+.appr{margin-top:28px; border:1px solid var(--line); border-radius:14px; background:var(--surface)} .appr + .appr{margin-top:14px}
+.appr > summary{display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:64px; padding:14px 22px; cursor:pointer; list-style:none; border-radius:14px} .appr > summary::-webkit-details-marker{display:none}
+.appr > summary b{display:block; font-weight:600} .appr > summary small{display:block; font-size:.92rem; line-height:1.45; color:var(--ink-3)}
+.appr > summary:hover b{text-decoration:underline; text-underline-offset:4px} .appr > summary:focus-visible{outline:2px solid var(--c1); outline-offset:2px}
+.appr > summary::after{content:""; flex:none; width:9px; height:9px; margin:-5px 5px 0 0; border:solid var(--ink); border-width:0 2px 2px 0; transform:rotate(45deg)} .appr[open] > summary::after{transform:rotate(225deg); margin-top:5px}
+.appr-corpo{padding:4px 22px 22px; border-top:1px solid var(--line)} .appr-corpo > h3:first-child{margin-top:20px}
+@media (max-width:560px){ .appr > summary{padding:14px 16px} .appr-corpo{padding-inline:16px} }
 </style>
 <script>try{document.documentElement.dataset.theme=localStorage.theme||"light"}catch{document.documentElement.dataset.theme="light"}</script>
 
@@ -210,11 +287,13 @@ pre code{background:none; padding:0}
   <div class="avanzamento" aria-hidden="true"></div>
 </header>
 
-<section class="intro" id="copertina"><div class="intro-testo">
-  <p class="occhiello">Machine learning · Python · 2025</p>
-  <h1>Cripto <em>Trend</em> &amp; <em>Sentiment</em></h1>
-  <div class="sottotitolo"><p>Machine learning su <strong>due anni di dati orari</strong> per prevedere il prezzo di Bitcoin e capire cosa muove il <strong>Fear &amp; Greed Index</strong>.</p></div>
-  <div class="tags"><span>Machine Learning</span><span>Deep Learning</span><span>Serie storiche</span><span>Crypto</span></div>
+<section class="apertura" id="copertina"><div class="pagina-larga apertura-testo">
+  <div>
+    <h1>Cripto <em>Trend</em> &amp; <em>Sentiment</em></h1>
+    <p class="sottotitolo">Due anni di dati orari e tre modelli di machine learning per rispondere a due domande: il prezzo di Bitcoin si può prevedere? E che cosa muove il Fear &amp; Greed Index?</p>
+    <div class="bottoni"><a class="bottone" href="#c0">I risultati</a><a class="bottone altro" href="https://github.com/FedeGambe/Bitcoin_Prediction">Codice su GitHub</a></div>
+  </div>
+  <img class="soggetto" src="img/cover_soggetto.svg" alt="">
 </div></section>
 
 <div class="impianto">
@@ -226,19 +305,22 @@ pre code{background:none; padding:0}
 <main>
 
 <section class="capitolo" id="c0" data-titolo="Sintesi" data-parte=""><h2 data-n="Capitolo 00">Sintesi</h2>
-<p>Project work finale del corso <strong>Data Science e Generative AI</strong> (Crif, aprile 2025). Partendo da <strong>17.515 osservazioni orarie</strong> su Bitcoin, altre cripto, materie prime, indici azionari e indicatori di sentiment, il progetto prova a rispondere a due domande: si può prevedere il <strong>prezzo di BTC</strong> dai soli dati di mercato? E quali forze muovono il <strong>Fear &amp; Greed Index</strong>? I risultati del notebook sono stati riverificati durante la ristrutturazione del codice: dove la verifica cambia la lettura, la pagina lo dice.</p>
-<div class="kpi">
- <div><b>729</b><span>giorni di dati orari (apr 2023 – apr 2025)</span></div>
- <div><b>28</b><span>variabili di mercato, ridotte con PCA</span></div>
- <div><b id="k-mae">–</b><span>errore medio LSTM a 1 ora</span></div>
- <div><b id="k-acc">–</b><span>accuratezza su/giù a 1 settimana</span></div>
- <div><b id="k-rf">–</b><span>R² Fear &amp; Greed: split casuale · cronologico</span></div>
+<p><strong>Il prezzo di Bitcoin non si prevede con i soli dati di mercato, e nemmeno il sentiment.</strong> Il Fear &amp; Greed Index racconta soprattutto quello che è appena successo: segue il rendimento recente di BTC e le ricerche su Google.</p>
+<div class="numeri">
+ <div><b id="k-mae">–</b><span>errore medio della rete LSTM sul prezzo a un'ora</span></div>
+ <div><b id="k-acc">–</b><span>previsioni giuste su «sale o scende» a una settimana: meno che dicendo sempre «sale»</span></div>
+ <div><b id="k-rf">–</b><span>R² sul Fear &amp; Greed con ore mescolate, poi su mesi mai visti</span></div>
+ <div><b>17.515</b><span>osservazioni orarie, da aprile 2023 ad aprile 2025</span></div>
 </div>
-<div class="conclusione"><p><strong>Il prezzo non si prevede con i soli dati di mercato:</strong> l'LSTM segue la forma della curva ma sottostima il livello di circa 18.000 $ in quasi tutte le ore di test, e il classificatore su/giù fa peggio di chi dice sempre "sale". <strong>Anche il sentiment non si prevede:</strong> il Random Forest del notebook arriva a R² 0,985, ma solo perché lo split casuale mette nel train e nel test ore dello stesso giorno, con lo stesso valore dell'indice. Su un periodo futuro l'R² scende a zero. Resta un risultato descrittivo: il Fear &amp; Greed è legato soprattutto al <strong>rendimento recente di BTC</strong> e all'<strong>interesse su Google</strong>.</p></div>
+<p>È il project work finale del corso Data Science e Generative AI (Crif, aprile 2025). I risultati sono stati verificati di nuovo durante la riscrittura del codice: dove la verifica cambia la lettura, la pagina lo dice.</p>
+<details class="appr"><summary><span><b>Il ragionamento completo</b><small>Perché due risultati che sembravano buoni non lo erano</small></span></summary><div class="appr-corpo">
+<p><strong>Il prezzo non si prevede con i soli dati di mercato:</strong> l'LSTM segue la forma della curva ma sottostima il livello di circa 18.000 $ in quasi tutte le ore di test, e il classificatore su/giù fa peggio di chi dice sempre "sale". <strong>Anche il sentiment non si prevede:</strong> il Random Forest del notebook arriva a R² 0,985, ma solo perché lo split casuale mette nel train e nel test ore dello stesso giorno, con lo stesso valore dell'indice. Su un periodo futuro l'R² scende a zero. Resta un risultato descrittivo: il Fear &amp; Greed è legato soprattutto al <strong>rendimento recente di BTC</strong> e all'<strong>interesse su Google</strong>.</p>
+</div></details>
 </section>
 
 <section class="capitolo parte-a" id="c1" data-titolo="1. Dati e obiettivo" data-parte="a"><h2 data-n="Capitolo 01">Dati e obiettivo</h2>
-<p>Il dataset (<code>data/raw/Dataset.zip</code>) unisce in una sola tabella oraria <span id="t-colonne">131</span> colonne, dal <span id="t-inizio">16/04/2023</span> al <span id="t-fine">14/04/2025</span>. Nessun valore mancante né riga duplicata. Non tutte le serie sono davvero orarie: il Fear &amp; Greed cambia una volta al giorno e Google Trends circa una volta a settimana, e il valore viene ripetuto su tutte le ore (questo conta per la validazione, vedi capitolo 5). Le variabili si dividono in quattro gruppi:</p>
+<p>Il dataset (<code>data/raw/Dataset.zip</code>) unisce in una sola tabella oraria <span id="t-colonne">131</span> colonne, dal <span id="t-inizio">16/04/2023</span> al <span id="t-fine">14/04/2025</span>. Nessun valore mancante né riga duplicata. Non tutte le serie sono davvero orarie: il Fear &amp; Greed cambia una volta al giorno e Google Trends circa una volta a settimana, e il valore viene ripetuto su tutte le ore (questo conta per la validazione, vedi capitolo 5). Le variabili si dividono in quattro gruppi.</p>
+<details class="appr"><summary><span><b>Le variabili usate</b><small>Cripto, materie prime, indici, macro e sentiment</small></span></summary><div class="appr-corpo">
 <div class="tabella"><table>
  <thead><tr><th>Gruppo</th><th>Variabili</th><th>Dati</th></tr></thead>
  <tbody>
@@ -247,6 +329,8 @@ pre code{background:none; padding:0}
   <tr><td><span class="badge in">Indici</span></td><td>S&amp;P 500, Dow, NASDAQ, Russell, TSX, DAX, CAC, FTSE, Euro Stoxx 50, IBOVESPA, IPC (Messico)</td><td>OHLC e volume</td></tr>
   <tr><td><span class="badge ma">Macro e sentiment</span></td><td>Fear &amp; Greed Index, funding rate, VIX, Google Trends "bitcoin" e "buy crypto"</td><td>Fear &amp; Greed giornaliero e Google Trends circa settimanale, ripetuti su ogni ora</td></tr>
  </tbody></table></div>
+</div></details>
+
 <p>Il lavoro segue la consegna del corso in tre fasi: <strong>analisi descrittiva</strong> di BTC rispetto agli altri asset, <strong>previsione del market trend</strong> (prezzo e direzione) e <strong>stima del Fear &amp; Greed Index</strong>.</p>
 </section>
 
@@ -256,6 +340,7 @@ pre code{background:none; padding:0}
 <figure><div id="g-gruppi" class="plot"></div></figure>
 <p class="nota">Valore 200 = raddoppiato rispetto ad aprile 2023. Zoom trascinando, doppio clic per tornare alla vista intera, clic sulla legenda per nascondere una serie.</p>
 
+<details class="appr"><summary><span><b>Correlazioni e rendimento a un anno</b><small>Quali mercati si sono mossi insieme a BTC</small></span></summary><div class="appr-corpo">
 <p>La <strong>correlazione</strong> del prezzo orario di BTC con le altre variabili è alta e positiva con quasi tutti gli indici, le cripto e i metalli preziosi, negativa con le materie prime agricole, il petrolio e l'indice messicano IPC.</p>
 <figure><div id="g-corr" class="plot alta"></div></figure>
 <p class="nota">Correlazione di Pearson sulle serie orarie (prezzi di chiusura e indicatori). Sono correlazioni tra livelli in tendenza: dicono che due serie sono salite o scese insieme in questi due anni, non che una influenzi l'altra. Su serie con trend anche variabili indipendenti possono risultare molto correlate.</p>
@@ -263,7 +348,7 @@ pre code{background:none; padding:0}
 <p>Sul <strong>rendimento a un anno</strong> BTC ha fatto molto più degli indici e dell'oro, con oscillazioni molto più ampie.</p>
 <figure><div id="g-rend" class="plot"></div></figure>
 <p class="nota">Rendimento percentuale rispetto allo stesso giorno di un anno prima (disponibile da aprile 2024).</p>
-
+</div></details>
 <p>Il <strong>Fear &amp; Greed Index</strong> non segue il livello del prezzo (correlazione <span id="t-fg-prezzo">0,22</span>) ma il suo <strong>andamento recente</strong>: con il rendimento di BTC degli ultimi 30 giorni la correlazione sale a <span id="t-fg-rend">0,68</span>. Sale dopo i rialzi e crolla nelle correzioni, indipendentemente dal livello.</p>
 <div class="filtri"><div class="gruppo" id="f-fg"><span class="et">Confronto</span><button class="on" data-v="btc30">Rendimento BTC a 30 giorni</button><button data-v="btc">Prezzo BTC</button></div></div>
 <figure><div id="g-fg" class="plot"></div></figure>
@@ -272,55 +357,63 @@ pre code{background:none; padding:0}
 
 <section class="capitolo parte-a" id="c3" data-titolo="3. Prezzo con LSTM" data-parte="a"><h2 data-n="Capitolo 03">Previsione del prezzo con LSTM</h2>
 <p>Le 28 variabili di mercato sono molto collineari (VIF fino a oltre 2.000 per l'S&amp;P 500). Una <strong>PCA</strong> le riduce a <strong id="t-pca-mt">9</strong> componenti che spiegano il 95% della varianza. Su queste componenti una rete <strong>LSTM</strong> (64 unità + due strati densi) legge una settimana di storia (168 ore) e prevede il prezzo dell'ora successiva. Attenzione: tra gli input <strong>non c'è il prezzo passato di BTC</strong>, solo le componenti degli altri mercati e del sentiment. Il notebook lo chiama "autoregressivo", ma il modello stima BTC a partire dagli altri asset. Train sull'80% iniziale, test sul 20% finale (da fine novembre 2024 ad aprile 2025).</p>
+<details class="appr"><summary><span><b>Come si riducono le 28 variabili</b><small>La PCA: componenti tenute e pesi</small></span></summary><div class="appr-corpo">
 <h3>Riduzione con PCA</h3>
 <p>Prima della rete le variabili passano da una <strong>PCA</strong> (standardizzazione + componenti principali). La prima componente da sola raccoglie <strong id="t-pc1-mt">–</strong> della varianza: quasi tutti i mercati si muovono insieme. Si tengono le componenti fino al 95% cumulato.</p>
 <figure><div id="g-pca-mt" class="plot bassa"></div></figure>
 <p class="nota">Barre: varianza spiegata da ogni componente. Linea: varianza cumulata. Le barre arancioni sono le componenti tenute (soglia 95%, linea tratteggiata).</p>
 <figure><div id="g-pesi-mt" class="plot alta"></div></figure>
 <p class="nota">Pesi (loadings) delle 28 variabili sulle componenti tenute: arancio = peso positivo, azzurro = negativo. Passa il mouse su una cella per il valore.</p>
-<h3>La rete LSTM</h3>
+</div></details>
 <div class="filtri"><div class="gruppo" id="f-lstm"><span class="et">Previsione</span><button class="on" data-v="previsto">Modello</button><button data-v="corretto">Con correzione</button></div></div>
 <figure><div id="g-lstm" class="plot"></div></figure>
 <p class="nota">Una previsione ogni 2 ore sul periodo di test. "Con correzione" somma alle previsioni lo scarto medio misurato sul test stesso.</p>
 <div class="conclusione"><p>Il modello coglie la <strong>forma</strong> dei movimenti ma resta sotto il prezzo reale nel 99,9% delle ore di test: errore medio <strong id="t-mae1">18.057 $</strong>, R² <span id="t-r2">−5,2</span>. La sottostima ha una causa precisa: nel test BTC supera i massimi del training, e una rete che non vede il prezzo passato non sa estrapolare oltre i livelli già visti. Sommando lo scarto medio la curva si sovrappone meglio (R² <span id="t-r2c">0,49</span>), ma la correzione è calcolata sul test: è una <strong>diagnosi della sottostima</strong>, non una previsione utilizzabile.</p></div>
 
+<details class="appr"><summary><span><b>La previsione a due settimane e l'addestramento</b><small>Il secondo modello, e i segni di overfitting</small></span></summary><div class="appr-corpo">
 <p>Il notebook prova anche un <strong>LSTM multi-step</strong> che produce in un colpo solo le 336 ore (due settimane) successive, per evitare l'accumulo d'errore della previsione ricorsiva. Ecco l'ultima finestra disponibile del test:</p>
 <figure><div id="g-multi" class="plot"></div></figure>
-<p class="nota">Previsione a due settimane fatta con i dati fino al 31/03/2025, confrontata con il prezzo reale. Errore medio su tutto il test: <span id="t-mae-m">23.768 $</span>. La previsione è quasi piatta e oscilla ora per ora: indica un livello medio, non la traiettoria. Il notebook presenta questa curva come la previsione delle "prossime 2 settimane", ma in realtà copre il periodo 31/03–14/04/2025, già presente nei dati. Anche il "leggero rialzo" che ne ricava (trend polinomiale da circa 88.600 a 89.400 $ dopo la correzione) riguarda quindi il passato.</p>
+<p class="nota">La previsione a due settimane è fatta con i dati fino al 31/03/2025, confrontata con il prezzo reale. Errore medio su tutto il test: <span id="t-mae-m">23.768 $</span>. La previsione è quasi piatta e oscilla ora per ora: indica un livello medio, non la traiettoria. Il notebook presenta questa curva come la previsione delle "prossime 2 settimane", ma in realtà copre il periodo 31/03–14/04/2025, già presente nei dati. Anche il "leggero rialzo" che ne ricava (trend polinomiale da circa 88.600 a 89.400 $ dopo la correzione) riguarda quindi il passato.</p>
 
 <p>Le curve di addestramento confermano il problema: la loss sul validation resta tre-quattro volte sopra quella di training e, dopo il minimo, risale. L'early stopping ferma la rete dopo 21 epoche (single-step) e 12 (multi-step).</p>
 <div class="filtri"><div class="gruppo" id="f-loss"><span class="et">Modello</span><button class="on" data-v="">Single-step</button><button data-v="_m">Multi-step</button></div></div>
 <figure><div id="g-loss" class="plot bassa"></div></figure>
 <p class="nota">MSE sui dati scalati 0–1, scala logaritmica. Il validation è l'ultimo 10% del training (circa settembre–novembre 2024). Il gap tra le due curve indica overfitting: nel test BTC arriva a 108.000 $, mentre nel training non supera i 94.000 $: la rete non ha mai visto quei livelli.</p>
+</div></details>
 </section>
 
 <section class="capitolo parte-a" id="c4" data-titolo="4. Direzione con LightGBM" data-parte="a"><h2 data-n="Capitolo 04">Sale o scende? Classificazione</h2>
 <p>Invece del prezzo esatto, un <strong>LightGBM</strong> prova a dire se tra una settimana BTC sarà più alto di oggi. Per simulare un uso reale il modello viene <strong>riaddestrato ogni settimana</strong> (walk-forward) e tra train e test c'è un <strong>gap di 168 ore</strong> (purging), perché la target di ogni riga guarda una settimana avanti e altrimenti "vedrebbe" il periodo di test.</p>
-<div class="kpi">
+<div class="numeri tre">
  <div><b id="k-acc2">–</b><span>accuratezza</span></div>
  <div><b id="k-bal">–</b><span>accuratezza bilanciata</span></div>
  <div><b id="k-su">–</b><span>settimane in rialzo (baseline "sempre su")</span></div>
 </div>
 <figure><div id="g-acc" class="plot bassa"></div></figure>
 <p class="nota">Accuratezza mese per mese delle previsioni orarie fuori campione (<span id="t-n-clf">8.300</span> ore). La linea tratteggiata è il 50%, il lancio della moneta.</p>
+<details class="appr"><summary><span><b>Dove sbaglia</b><small>Direzione prevista e direzione reale a confronto</small></span></summary><div class="appr-corpo">
 <figure><div id="g-cm" class="plot quadrato"></div></figure>
 <p class="nota">Matrice di confusione: righe = direzione reale, colonne = direzione prevista.</p>
+</div></details>
+
 <div class="conclusione"><p>Il classificatore non batte il caso: accuratezza <strong id="t-acc">0,49</strong>, sotto il 52,8% che si otterrebbe dicendo sempre "sale". Senza informazioni esterne (tassi, politica monetaria, notizie) lo storico dei prezzi non basta a prevedere la direzione.</p></div>
 </section>
 
 <section class="capitolo parte-b" id="c5" data-titolo="5. Fear & Greed: modelli" data-parte="b"><h2 data-n="Capitolo 05">Stimare il Fear &amp; Greed Index</h2>
 <p>La seconda domanda cambia prospettiva: non prevedere il futuro, ma capire <strong>quanto il sentiment è spiegato dai mercati</strong> nello stesso istante. Le 28 variabili sono quasi le stesse del market trend: qui BTC entra tra gli input e il Fear &amp; Greed diventa la variabile da stimare. Vengono compresse con una PCA al 90% di varianza.</p>
+<details class="appr"><summary><span><b>Le sei componenti</b><small>Quali variabili pesano di più in ciascuna</small></span></summary><div class="appr-corpo">
 <figure><div id="g-pca" class="plot bassa"></div></figure>
 <p class="nota">Varianza cumulata spiegata dalle componenti nelle due analisi. Il market trend usa la soglia 95% (<span id="t-pca-mt2">9</span> componenti), il Fear &amp; Greed il 90% (<span id="t-pca-fg">6</span> componenti).</p>
 <p>Ogni componente ha ricevuto un nome in base alle variabili con peso maggiore:</p>
 <div class="tabella"><table id="tab-pca"><thead><tr><th>Componente</th><th>Variabili principali (peso)</th></tr></thead><tbody></tbody></table></div>
 <figure><div id="g-pesi-fg" class="plot alta"></div></figure>
 <p class="nota">Pesi di tutte le variabili sulle 6 componenti del Fear &amp; Greed (arancio = positivo, azzurro = negativo).</p>
-
+</div></details>
 <p>Sedici regressori sono stati confrontati in <strong>cross-validation a 5 fold</strong>. I modelli ad albero e i vicini più prossimi dominano, i modelli lineari si fermano a R² 0,55. Il successo del <em>K-Nearest Neighbors</em> è però un primo campanello d'allarme: funziona se nel train c'è quasi sempre un'ora "gemella" di quella da stimare.</p>
+<details class="appr"><summary><span><b>La classifica dei sedici modelli</b><small>R² medio in cross-validation</small></span></summary><div class="appr-corpo">
 <figure><div id="g-rank" class="plot alta"></div></figure>
 <p class="nota">R² medio dei 5 fold. Passa il mouse su una barra per leggere anche l'MSE medio (errore al quadrato, in punti di indice).</p>
-
+</div></details>
 <p>Il <strong>Random Forest</strong>, con iperparametri scelti via grid search (200 alberi, foglie minime da 2), sul test raggiunge R² <strong id="t-rf-r2">0,98</strong> e un errore medio di <strong id="t-rf-mae">1,0</strong> punti su una scala 0–100.</p>
 <figure><div id="g-rf" class="plot quadrato"></div></figure>
 <p class="nota">1.500 punti estratti a caso dal test. Più i punti stanno sulla diagonale, più la stima è esatta.</p>
@@ -336,6 +429,7 @@ pre code{background:none; padding:0}
 <div class="filtri"><div class="gruppo" id="f-comp"><span class="et">Componente</span></div></div>
 <figure><div id="g-curve" class="plot"></div></figure>
 <p class="nota" id="t-curva"></p>
+<details class="appr"><summary><span><b>Le sei relazioni in sintesi</b><small>Forma e forza del legame, componente per componente</small></span></summary><div class="appr-corpo">
 <div class="tabella"><table>
  <thead><tr><th>Componente</th><th>Relazione con il Fear &amp; Greed (correlazione)</th></tr></thead>
  <tbody>
@@ -346,6 +440,8 @@ pre code{background:none; padding:0}
   <tr><td>Commodities Price Movements</td><td>Debolmente inversa (−0,11): petrolio e bovini in salita coincidono con un po' più di paura.</td></tr>
   <tr><td>Emerging Market and Macro Trends</td><td>A U, effetto debole (0,01).</td></tr>
  </tbody></table></div>
+</div></details>
+
 </section>
 
 <section class="capitolo parte-b" id="c7" data-titolo="7. Limiti" data-parte="b"><h2 data-n="Capitolo 07">Limiti e sviluppi</h2>
@@ -364,6 +460,7 @@ pre code{background:none; padding:0}
 
 <section class="capitolo" id="c8" data-titolo="8. Codice" data-parte=""><h2 data-n="Capitolo 08">Struttura del codice</h2>
 <p>Il progetto nasce come notebook Colab. Il codice è stato riorganizzato in un pacchetto Python (<code>src/cripto_trend</code>) con script riproducibili che restituiscono gli stessi risultati dei notebook.</p>
+<details class="appr"><summary><span><b>File e comandi</b><small>Che cosa contiene ogni cartella e come rifare i grafici</small></span></summary><div class="appr-corpo">
 <div class="tabella"><table>
  <thead><tr><th>Percorso</th><th>Contenuto</th></tr></thead>
  <tbody>
@@ -379,6 +476,7 @@ pre code{background:none; padding:0}
 python scripts/run_market_trend.py   # usa le LSTM salvate, --train per riaddestrarle
 python scripts/run_fear_greed.py
 python scripts/build_pagina.py       # aggiorna i dati di docs/index.html</code></pre>
+</div></details>
 </section>
 
 <footer><p>Project work finale · corso Data Science e Generative AI (Crif) · aprile 2025 · <a href="https://github.com/FedeGambe/Bitcoin_Prediction">codice su GitHub</a></p><p><a class="firma" href="https://progetti.federicogamberini.it/"><svg viewBox="0 0 341.61 344.35" width="28" height="28" aria-hidden="true"><path fill="var(--c2)" d="M305.77,314.84c-1.08-1.67-1.77-2.62-2.34-3.65c-3.02-5.39-5.94-10.83-9.02-16.18c-17.29-30.05-43.07-48.09-77.1-54.5 c-17.79-3.35-35.74-5.17-53.8-6.14c-21.84-1.18-43.73-1.99-65.32-6c-9.5-1.76-18.94-3.73-27.98-7.29 c-8.04-3.16-15.26-7.61-21.27-13.87c-13.08-13.63-15.82-29.73-10.89-47.44c2.89-10.41,8.84-18.71,17.92-24.85 c10.62-7.18,21.95-12.65,34.39-15.81c2.06-0.52,4.09-1.18,6.13-1.81c0.3-0.09,0.56-0.34,1.29-0.81 c-9.36-6.59-18.86-12.66-27.69-21.06c10.9-3.7,21.14-6.76,31.45-9.97c0.99,1.14,1.81,2.04,2.59,2.97 c13.91,16.46,31.6,23.71,53.08,22.12c16.35-1.21,30.14-7.47,40.84-20.05c6.12-7.19,10.46-15.41,13.36-24.36 c1.45-4.47,2.43-9.1,3.59-13.66c0.36-1.4,0.63-2.83,1-4.55c18.56-6.79,37.16-13.59,56.5-20.67c-0.23,2.67-0.22,4.76-0.61,6.76 c-8.53,44.01-33.56,73.26-77.08,85.81c-16.26,4.69-32.94,6.71-49.81,7.55c-15.23,0.76-30.52,1.1-45.49,4.59 c-7.02,1.64-13.98,3.55-20.22,7.22c-3.33,1.96-6.64,4.34-9.17,7.23c-7.64,8.72-5.53,19.97,4.64,25.58 c6.25,3.45,13.13,5.38,20.15,6.33c10.45,1.41,20.95,2.44,31.45,3.35c14.2,1.23,28.42,2.13,42.62,3.29 c13.31,1.09,26.63,2.08,39.89,3.6c15.86,1.82,31.55,4.74,46.46,10.71c32.06,12.85,49.3,37.31,54.57,70.78 c2.14,13.57,1.06,27.09-2.51,40.38C307.06,311.7,306.51,312.88,305.77,314.84z"/></svg><span>Federico Gamberini</span></a></p></footer>
@@ -420,6 +518,8 @@ $("tema").addEventListener("click", () => {
   try { localStorage.theme = r.dataset.theme } catch {}
 });
 
+// i grafici dentro un approfondimento chiuso non hanno larghezza: si ridisegnano all'apertura
+document.querySelectorAll("details.appr").forEach(d => d.addEventListener("toggle", () => { if (d.open) d.querySelectorAll(".js-plotly-plot").forEach(g => Plotly.Plots.resize(g)); }));
 const D=JSON.parse($("dati").textContent);
 const num=(x,d=0)=>x.toLocaleString("it-IT",{minimumFractionDigits:d,maximumFractionDigits:d});
 const C2="#f7a43a", C1="#6cc3e0", PAL=[C2,C1,"#9db4f0","#c9a8e8","#a6d96a","#f4a6c0","#d9d9d9","#e8d27a","#7fd1b9","#f2b880","#b0a4e3","#8fb5c9"];
@@ -432,8 +532,8 @@ const CHIARO={"#d9ccaf":"#44413a","#efe3c8":"#2b2925","#efe9dc":"#1c1b19","#9a94
   "#DA70D6":"#b03aa8","#CCCCCC":"#777777","#B0A0FF":"#6a55e0","#90EE90":"#2f9e44","#87CEEB":"#1c7fb0"};
 const tinta=x=>document.documentElement.dataset.theme==="dark"?x:(function t(v){return typeof v==="string"?(CHIARO[v]||v):Array.isArray(v)?v.map(t):v&&typeof v==="object"?Object.fromEntries(Object.entries(v).map(([k,w])=>[k,t(w)])):v;})(x);
 const DISEGNATI={};
-const GR="rgba(255,255,255,.1)", base={paper_bgcolor:"rgba(0,0,0,0)",plot_bgcolor:"rgba(0,0,0,0)",separators:",.",font:{color:"#d9ccaf",family:"ui-monospace,Consolas,monospace",size:11},
-  margin:{l:58,r:18,t:30,b:60},legend:{orientation:"h",y:-.18},modebar:{orientation:"h",bgcolor:"rgba(0,0,0,0)",color:"#9a9486",activecolor:"#efe9dc"},hovermode:"x unified",hoverlabel:{bgcolor:"#0a1018",bordercolor:"#efe9dc",namelength:-1,align:"left",font:{size:13,color:"#efe9dc",family:"ui-monospace,Consolas,monospace"}}};
+const GR="rgba(255,255,255,.1)", base={paper_bgcolor:"rgba(0,0,0,0)",plot_bgcolor:"rgba(0,0,0,0)",separators:",.",font:{color:"#d9ccaf",family:'"Instrument Sans",system-ui,sans-serif',size:11},
+  margin:{l:58,r:18,t:30,b:60},legend:{orientation:"h",y:-.18},modebar:{orientation:"h",bgcolor:"rgba(0,0,0,0)",color:"#9a9486",activecolor:"#efe9dc"},hovermode:"x unified",hoverlabel:{bgcolor:"#0a1018",bordercolor:"#efe9dc",namelength:-1,align:"left",font:{size:13,color:"#efe9dc",family:'"Instrument Sans",system-ui,sans-serif'}}};
 const cfg={responsive:true,displaylogo:false,displayModeBar:true,scrollZoom:false,modeBarButtonsToRemove:["select2d","lasso2d","zoomIn2d","zoomOut2d","autoScale2d"]};
 function plot(id,tr,o={}){const L={...base,...o,xaxis:{gridcolor:GR,zeroline:false,...(o.xaxis||{})},yaxis:{gridcolor:GR,zeroline:false,...(o.yaxis||{})}};
   if(!tr.length)L.annotations=[{text:"Nessun dato con questi filtri",showarrow:false,x:.5,y:.5,xref:"paper",yref:"paper"}];
@@ -557,15 +657,6 @@ function curve(k){const c=D.curve[k];
 pillole("f-comp",curve); curve(Object.keys(D.curve)[0]);
 
 $("tema").addEventListener("click", () => Object.entries(DISEGNATI).forEach(([id,[tr,o]]) => plot(id,tr,o)));
-
-// INTRO: titolo su una riga da bordo a bordo; se il font scende sotto i 44px (telefono) torna a capo normale
-const h1 = document.querySelector(".intro h1");
-function adattaTitolo() {
-  h1.classList.add("adatta"); h1.style.fontSize = "100px";
-  const f = 100 * h1.clientWidth / h1.scrollWidth;
-  if (f < 44) { h1.classList.remove("adatta"); h1.style.fontSize = ""; } else h1.style.fontSize = Math.min(f * .8, 150) + "px";  // 80% della larghezza, max 150px
-}
-adattaTitolo(); addEventListener("resize", adattaTitolo); document.fonts?.ready.then(adattaTitolo);
 </script>
 
 </html>
